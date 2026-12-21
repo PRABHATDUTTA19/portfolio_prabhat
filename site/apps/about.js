@@ -2,7 +2,7 @@
 import { h, setupRoot, iconSVG } from './projects.kit.js';
 import resume from '../lib/resume-data.js';
 
-// Original voxel portrait: a photographer holding a camera up to his face.
+// Voxel portrait tile for the About Me window.
 const PORTRAIT = [
   '.......hhhhhh.......',
   '.....hhhhhhhhhh.....',
@@ -37,7 +37,7 @@ export function drawPortrait(px = 96) {
   c.width = px * dpr; c.height = px * dpr;
   c.style.width = px + 'px'; c.style.height = px + 'px';
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', 'Voxel portrait of Prabhat holding a camera');
+  c.setAttribute('aria-label', 'Voxel portrait of Prabhat');
   const g = c.getContext('2d');
   g.scale(dpr, dpr);
   // sky + hill backdrop
