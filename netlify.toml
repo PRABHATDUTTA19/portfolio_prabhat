@@ -1,4 +1,5 @@
 # Prabhat XP — static publish (site.json fallback; Vercel-style /api needs separate Netlify Functions later)
+# Entry: site/index.html JS-redirects bare "/" → /room/ (keeps /?desktop=1&room=1 for the CRT iframe).
 [build]
   publish = "site"
   command = "echo Static publish from site/"
@@ -12,6 +13,11 @@
   from = "/hi/*"
   to = "/room/index.html"
   status = 200
+
+[[redirects]]
+  from = "/room"
+  to = "/room/"
+  status = 301
 
 [[headers]]
   for = "/*"

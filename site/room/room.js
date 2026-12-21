@@ -351,7 +351,9 @@ const lookTarget = camPos0.clone().addScaledVector(fwdA, camPos0.distanceTo(scre
 camera.up.copy(camUp);
 function roomFov() {
   const aspect = innerWidth / innerHeight;
-  return aspect >= 1 ? THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(MAX_FOV) / 2) / aspect)) : MAX_FOV;
+  // Portrait phones: open the lens a bit so the desk isn't cropped into a tight strip
+  if (aspect < 1) return Math.min(72, MAX_FOV + (1 - aspect) * 10);
+  return THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(MAX_FOV) / 2) / aspect));
 }
 function fitFov() { camera.aspect = innerWidth / innerHeight; camera.fov = roomFov(); camera.updateProjectionMatrix(); }
 fitFov(); camera.position.copy(camPos0); camera.lookAt(lookTarget);
@@ -620,8 +622,16 @@ const VIRTUAL_W = Number(params.get('vw') || 1024);
 function fitIframe(w, h) {
   if (!iframe) return;
   if (w < 620) {
-    const k = w / VIRTUAL_W;
-    Object.assign(iframe.style, { width: VIRTUAL_W + 'px', height: Math.round(h / k) + 'px', transform: `scale(${k})`, transformOrigin: '0 0' });
+    // Match the CRT aspect exactly so the XP UI fills the glass edge-to-edge
+    const vw = VIRTUAL_W;
+    const vh = Math.max(1, Math.round(vw * (h / Math.max(w, 1))));
+    const k = w / vw;
+    Object.assign(iframe.style, {
+      width: vw + 'px',
+      height: vh + 'px',
+      transform: `scale(${k})`,
+      transformOrigin: '0 0',
+    });
   } else Object.assign(iframe.style, { width: '100%', height: '100%', transform: 'none' });
 }
 // the site starts on the desktop (the room already played the boot), so what the tube showed from the chair is what you land on

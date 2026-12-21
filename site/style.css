@@ -481,12 +481,30 @@ html[data-tod="night"] .clock { color: #d4e2ff; }
   .kz-start, .kz-ctx, .kz-balloon { animation: none; }
 }
 
-/* very short screens (the site running inside the room's CRT on a phone): compact side-by-side login */
+/* very short screens (CRT iframe / phone landscape): compact side-by-side login — never use CSS zoom
+   (zoom shrinks .login-mid into a thin centered strip with huge blue letterboxing) */
 @media (max-height: 460px) {
-  .login-top, .login-bot { height: 9vh; min-height: 22px; }
-  .login-mid, .kz-mobile .login-mid, .kz-screen.narrow .login-mid { flex-direction: row; justify-content: center; gap: 0; zoom: 0.52; }
-  .login-left, .kz-mobile .login-left { flex: 1; align-items: flex-end; text-align: right; padding: 0 28px 0 0; }
-  .login-right, .kz-mobile .login-right { flex: 1; padding: 0 0 0 28px; }
-  .login-off { font-size: 10px; zoom: 0.8; }
+  .login-top, .login-bot { height: 8vh; min-height: 18px; }
+  .login-mid, .kz-mobile .login-mid, .kz-screen.narrow .login-mid {
+    flex-direction: row; justify-content: center; align-items: center; gap: 0;
+  }
+  .login-left, .kz-mobile .login-left {
+    flex: 1 1 0; align-items: flex-end; text-align: right; padding: 0 18px 0 8px;
+  }
+  .login-right, .kz-mobile .login-right { flex: 1 1 0; padding: 0 8px 0 18px; }
+  .login-left .wordmark { font-size: 28px; margin-top: 6px; }
+  .login-left .wm-xp { font-size: 16px; }
+  .login-left .wm-tag { font-size: 11px; }
+  .login-hint { margin-top: 10px; font-size: 11px; }
+  .login-divider { margin: 3vh 0; }
+  .user-pic { width: 48px; height: 48px; }
+  .user-pic canvas { width: 42px; }
+  .user-name { font-size: 16px; }
+  .user-role { font-size: 10px; }
+  .user-tile { gap: 10px; padding: 4px 14px 4px 4px; }
+  .tod-chooser { margin: 10px 0 0 58px; transform: scale(0.92); transform-origin: left center; }
+  .kz-mobile .tod-chooser, .kz-screen.narrow .tod-chooser { margin-left: 0; transform-origin: center; }
+  .login-off { font-size: 11px; }
   .login-note { display: none; }
+  .kz-logo.small .logo-spin { width: 56px; height: 52px; }
 }

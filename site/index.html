@@ -21,12 +21,22 @@
 <script>
   // which screen to paint first: boot (first visit) / login (returning) / direct (deep link) / shot (hero render)
   (function () {
-    var q = location.search, mode = 'boot';
+    var q = location.search;
+    var framed = false;
+    try { framed = window.self !== window.top; } catch (e) { framed = true; }
+    // bare "/" opens the 3D room; keep this page for CRT iframe, Full screen, and ?open= deep links
+    if (!framed && !/[?&](open|desktop|shot|room)\b/.test(q)) {
+      location.replace('/room/' + q);
+      return;
+    }
+    var mode = 'boot';
     try { if (localStorage.getItem('kz.seen')) mode = 'login'; } catch (_) {}
     if (/[?&](open|desktop)\b/.test(q)) mode = 'direct';
     if (/[?&]shot\b/.test(q)) mode = 'shot';
     window.__kzMode = mode;
-    document.documentElement.className = 'kz-mode-' + mode + (mode === 'boot' || mode === 'direct' ? ' kz-wait' : '');
+    document.documentElement.className = 'kz-mode-' + mode
+      + (mode === 'boot' || mode === 'direct' ? ' kz-wait' : '')
+      + (/[?&]room\b/.test(q) ? ' kz-room' : '');
     if (mode === 'boot') {
       var skip = function () { window.__kzSkip = true; };
       addEventListener('pointerdown', skip, { once: true }); addEventListener('keydown', skip, { once: true });
@@ -87,14 +97,14 @@
       <div class="login-left">
         <div class="kz-logo small" aria-hidden="true"></div>
         <div class="wordmark"><span class="wm-name">Prabhat</span><span class="wm-xp">xp</span></div>
-        <div class="wm-tag">PR · Content · Storytelling</div>
+        <div class="wm-tag">Software Developer · AI &amp; Automation</div>
         <p class="login-hint">To begin, click Prabhat Dutta to log in</p>
       </div>
       <div class="login-divider" aria-hidden="true"></div>
       <div class="login-right">
         <button class="user-tile" id="kz-user" type="button">
           <span class="user-pic"><span class="kz-avatar"></span></span>
-          <span class="user-text"><span class="user-name">Prabhat Dutta</span><span class="user-role">PR · Content · Storytelling</span></span>
+          <span class="user-text"><span class="user-name">Prabhat Dutta</span><span class="user-role">Software Developer · Data Engineering</span></span>
         </button>
         <div class="tod-chooser" role="radiogroup" aria-label="Time of day on the hill">
           <button type="button" class="tod-pick" role="radio" data-tod="day" aria-checked="false"><span class="tp-ico" data-ico="sun"></span>Day</button>
