@@ -1,0 +1,104 @@
+{
+  "settings": {
+    "displayName": "Prabhat Dutta",
+    "nickname": "Prabhat",
+    "role": "Software Developer · AI & Automation · Data Engineering",
+    "location": "Bengaluru, India",
+    "about": "Software developer focused on AI-powered automation, intelligent agents, data engineering and practical problem-solving. Technology Apprentice on the DAAS team at IQVIA, contributing across Validation, ETL, Mapping and Stage Load agents with measurable accuracy and productivity improvements.",
+    "contactEmail": "prabhatdutta1911@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/prabhat-dutta-29265b201/",
+    "resumePdfUrl": "https://drive.google.com/file/d/1eqmaywWn6a-SxEqSOY9PhE5M7enYnq4W/view?usp=sharing",
+    "spotifyPlaylist": "",
+    "featured": "document-processing"
+  },
+  "projects": [
+    {
+      "id": "document-processing",
+      "title": "Document Processing Logic Optimisation",
+      "category": "Document Processing",
+      "year": "2026",
+      "description": "Investigated and improved logic on a large-scale document-processing workflow. Reported accuracy moved from about 50% to over 85% over roughly 2 to 3 months of ownership.",
+      "url": "https://github.com/PRABHATDUTTA19",
+      "type": "page",
+      "cover": "/data/covers/medical.png",
+      "visible": true
+    },
+    {
+      "id": "validation-agent",
+      "title": "AI-Powered Validation Agent",
+      "category": "Intelligent Agents",
+      "year": "2026",
+      "description": "Contributed to Validation Agent improvements in the DAAS ecosystem. Reported validation accuracy rose from about 50% to 95%.",
+      "url": "https://github.com/PRABHATDUTTA19",
+      "type": "page",
+      "cover": "/data/covers/cyber.png",
+      "visible": true
+    },
+    {
+      "id": "etl-agent",
+      "title": "ETL Agent Defect Resolution",
+      "category": "Data Engineering",
+      "year": "2026",
+      "description": "Worked on ETL Agent defect analysis and fixes. Resolved more than 30 defects affecting data-processing reliability.",
+      "url": "https://github.com/PRABHATDUTTA19",
+      "type": "page",
+      "cover": "/data/covers/steam.png",
+      "visible": true
+    },
+    {
+      "id": "mapping-agent",
+      "title": "Mapping Agent Development",
+      "category": "Intelligent Agents",
+      "year": "2026",
+      "description": "Currently allocated full bandwidth to Mapping Agent development: source and target alignment, implementation, and troubleshooting.",
+      "url": "https://github.com/PRABHATDUTTA19",
+      "type": "page",
+      "cover": "/data/covers/phone.png",
+      "visible": true
+    },
+    {
+      "id": "sql-optimisation",
+      "title": "AI-Assisted SQL Checking",
+      "category": "AI Automation",
+      "year": "2026",
+      "description": "Reduced repetitive SQL-checking effort from about 30 minutes to about 5 minutes per dataset using an AI-assisted workflow, then shared the approach with the team.",
+      "url": "https://github.com/PRABHATDUTTA19",
+      "type": "page",
+      "cover": "/data/covers/reseach.png",
+      "visible": true
+    },
+    {
+      "id": "research-boy",
+      "title": "Research Boy AI Analyzer",
+      "category": "Personal",
+      "year": "2025",
+      "description": "AI research agent that builds a structured professional overview from a name, LinkedIn profile and optional links (Relevance AI, Gemini, Firecrawl).",
+      "url": "https://github.com/PRABHATDUTTA19/Research_boy",
+      "type": "page",
+      "cover": "/data/covers/reseach.png",
+      "visible": true
+    },
+    {
+      "id": "steam-gaming",
+      "title": "Steam Gaming Analysis",
+      "category": "Personal",
+      "year": "2025",
+      "description": "SQL and Power BI analysis across 40K+ Steam game records for engagement patterns and release-timing insights.",
+      "url": "https://github.com/PRABHATDUTTA19/STEAM_GAME_REPORT",
+      "type": "page",
+      "cover": "/data/covers/steam.png",
+      "visible": true
+    },
+    {
+      "id": "cybercrime",
+      "title": "Cybercrime Forensic Dashboard",
+      "category": "Personal",
+      "year": "2025",
+      "description": "SOC-style analytics over 7,400+ cybersecurity events to improve threat visibility and investigation speed.",
+      "url": "https://github.com/PRABHATDUTTA19/CYBERCRIME_REPORT",
+      "type": "page",
+      "cover": "/data/covers/cyber.png",
+      "visible": true
+    }
+  ]
+}
