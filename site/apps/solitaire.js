@@ -4,8 +4,8 @@
 const SUITS = ['S', 'H', 'D', 'C'];
 const RED = { H: 1, D: 1 };
 const RANKS = [null, 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-const LS_PREF = 'kayzee-solitaire-pref';
-const LS_STATS = 'kayzee-solitaire-stats';
+const LS_PREF = 'prabhat-solitaire-pref';
+const LS_STATS = 'prabhat-solitaire-stats';
 
 function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } }

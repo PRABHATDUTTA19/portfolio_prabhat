@@ -215,7 +215,7 @@ export function createWM(stage) {
       }
     }
     crash(e) {
-      console.warn(`[kayzee-xp] ${this.id} crashed:`, e);
+      console.warn(`[prabhat-xp] ${this.id} crashed:`, e);
       const title = this.def.title || this.id;
       this.close(true);
       showError(`${title} has encountered a problem and needs to close.`, String((e && e.message) || e || ''));
@@ -555,7 +555,7 @@ export function createWM(stage) {
     try { def = await loadApp(id); }
     catch (e) {
       endBusy(0);
-      console.warn(`[kayzee-xp] could not load ${id}:`, e);
+      console.warn(`[prabhat-xp] could not load ${id}:`, e);
       showError(`Prabhat XP cannot find '${id}'. Make sure you typed the name correctly, and then try again.`, `apps/${id}.js could not be loaded.`);
       return null;
     }

@@ -7,8 +7,8 @@ const LEVELS = {
   intermediate: { c: 16, r: 16, m: 40, label: 'Intermediate' },
   expert: { c: 30, r: 16, m: 99, label: 'Expert' },
 };
-const LS_BEST = 'kayzee-mines-best';
-const LS_PREF = 'kayzee-mines-pref';
+const LS_BEST = 'prabhat-mines-best';
+const LS_PREF = 'prabhat-mines-pref';
 const HEAD_H = 50, FRAME_PAD = 10, MENU_H = 22, MIN_CS = 16, MAX_CS = 40;
 
 // ------------------------------------------------------------------ palette (original)

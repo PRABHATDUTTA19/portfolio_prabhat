@@ -15,8 +15,8 @@ const PORT = Number(process.env.PORT) || 7500;
 const envFile = path.join(ROOT, '.env.local');
 if (existsSync(envFile)) { process.loadEnvFile(envFile); console.log('[dev] loaded .env.local'); }
 if (!process.env.ADMIN_PASSWORD) {
-  process.env.ADMIN_PASSWORD = 'kayzee-dev';
-  console.warn('[dev] WARNING: ADMIN_PASSWORD not set, using dev password "kayzee-dev"');
+  process.env.ADMIN_PASSWORD = 'prabhat-dev';
+  console.warn('[dev] WARNING: ADMIN_PASSWORD not set, using dev password "prabhat-dev"');
 }
 if (!process.env.SESSION_SECRET) {
   process.env.SESSION_SECRET = randomBytes(32).toString('hex');

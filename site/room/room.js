@@ -423,9 +423,9 @@ try { if (sessionStorage.getItem('kz.note') === '0') document.body.classList.add
 document.getElementById('note-x').addEventListener('click', (e) => { e.stopPropagation(); document.body.classList.add('note-off'); try { sessionStorage.setItem('kz.note', '0'); } catch (_) {} });
 
 const ART = [
-  { hot: 'poster_destress', src: 'poster-destress', t: 'It’s That Time of the Year', d: 'Pre-exam Destress campaign poster · DkIT Students’ Union' },
-  { hot: 'poster_ball', src: 'poster-ball', t: 'Enchanted Ball', d: 'Event poster · ESN DkIT' },
-  { hot: 'poster_reset', src: 'poster-reset', t: 'Reset in 60 seconds', d: 'Carousel cover · DkIT Students’ Union' },
+  { hot: 'poster_destress', src: 'poster-destress', t: 'It’s That Time of the Year', d: 'Campaign poster · study and wellbeing' },
+  { hot: 'poster_ball', src: 'poster-ball', t: 'Enchanted Ball', d: 'Event poster' },
+  { hot: 'poster_reset', src: 'poster-reset', t: 'Reset in 60 seconds', d: 'Carousel cover · wellbeing series' },
   { hot: 'drawing0', src: 'draw-2-breathe-in-a-box', t: 'Breathe in a box', d: 'Slide from “Reset in 60 seconds”' },
   { hot: 'drawing1', src: 'draw-6-go-look-at-the-sky', t: 'Go look at the sky', d: 'Slide from “Reset in 60 seconds”' },
   { hot: 'drawing2', src: 'draw-3-shake-it-out', t: 'Shake it out', d: 'Slide from “Reset in 60 seconds”' },
@@ -457,7 +457,7 @@ let bearPokes = 0;
 Object.assign(ACT, {
   bear: { tip: 'Hello', run: () => toast(++bearPokes >= 5 ? 'Okay, okay. He likes you.' : 'He has sat through every draft.') },
   trophy: { tip: 'Trophy', run: () => toast('Awarded for most browser tabs open at once.') },
-  globe: { tip: 'Globe', run: () => toast('Arunachal Pradesh to Dundalk. Long commute.') },
+  globe: { tip: 'Globe', run: () => toast('VIT to Bengaluru. Still figuring out the commute.') },
   robot: { tip: 'Robot', run: () => { beep(); toast('BEEP. Portfolio compiled. Zero errors.'); } },
   alarm: { tip: 'What time is it?', run: () => toast(`It is ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Good moment to send an interview invite.`) },
   mug: { tip: 'Mug', run: () => toast('Empty. A deadline must be close.') },

@@ -74,7 +74,7 @@ const PY = 276, PH = 7, PW = 40, PW_WIDE = 62;
 const BR = 3, CAP_W = 16, CAP_H = 9;
 const DT = 1 / 120, MINV = 0.24, KEY_SPEED = 270, CAP_FALL = 58;
 const T_COFFEE = 15, T_SNOOZE = 10, SNOOZE_MUL = 0.6, MAX_BALLS = 9, MAX_LIVES = 5, MAX_MULT = 8;
-const LS_BEST = 'kayzee-inbox-best', LS_SND = 'kayzee-inbox-sound';
+const LS_BEST = 'prabhat-inbox-best', LS_SND = 'prabhat-inbox-sound';
 
 const NORMAL = ['cream', 'manila', 'sky', 'mint'];
 const KIND = {

@@ -14,7 +14,7 @@ const el = (tag, props = {}, ...kids) => {
   for (const kid of kids.flat()) if (kid != null) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   return n;
 };
-const FAKE_HOST = 'http://www.kayzee.xp/projects/';
+const FAKE_HOST = 'http://www.prabhat.xp/projects/';
 
 // ------------------------------------------------------------------ sprites (from the site's voxel icon set)
 let SPR = null;

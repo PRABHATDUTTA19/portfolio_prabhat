@@ -488,8 +488,8 @@ export function makeEngine() {
 // ------------------------------------------------------------------ constants
 const DARK = 1, LIGHT = -1;
 const LEVELS = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
-const LS_STATS = 'kayzee-reversi-stats';
-const LS_PREF = 'kayzee-reversi-pref';
+const LS_STATS = 'prabhat-reversi-stats';
+const LS_PREF = 'prabhat-reversi-pref';
 const HEAD_H = 40, HEAD_GAP = 6, CHROME = 30; // stage margin (8) + frame padding (7), both sides
 const HARD_BUDGET = 620;                      // ms of search for the Hard level (Worker)
 const FALLBACK_BUDGET = 420;                  // ms when the search has to share the main thread

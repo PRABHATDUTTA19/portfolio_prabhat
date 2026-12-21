@@ -2,8 +2,8 @@
 // Slips of copy come down the wire towards the print deadline; type a slip to file it before it lands.
 // All art (paper slips, teletype rail, printing press, pixel lettering) is drawn procedurally here.
 
-const LS_BEST = 'kayzee-typer-best';
-const LS_PREF = 'kayzee-typer-pref';
+const LS_BEST = 'prabhat-typer-best';
+const LS_PREF = 'prabhat-typer-pref';
 const MAX_MISS = 3, PER_LEVEL = 10, SPRINT_S = 60, COFFEE_S = 8;
 const FONT = 'ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace';
 

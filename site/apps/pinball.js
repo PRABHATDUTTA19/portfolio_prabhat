@@ -10,7 +10,7 @@ const TW = 10, TL = 21, BR = 0.3, LANE_X = 9.1, BALL_X = (LANE_X + 0.07 + 9.9) /
 const G = 28, STEP = 1 / 1200, VMAX = 58;
 const FL_LEN = 1.72, FL_RB = 0.24, FL_RT = 0.12, FL_REST = -0.52, FL_UP = 0.46, FL_WUP = 26, FL_WDN = 17;
 const SAVE_SECS = 10;
-const LS_HI = 'kayzee-pinball-hi', LS_SND = 'kayzee-pinball-sound';
+const LS_HI = 'prabhat-pinball-hi', LS_SND = 'prabhat-pinball-sound';
 const DEG = Math.PI / 180;
 
 // 5x7 dot font (original glyph set) used by the dot-matrix panel and the playfield art

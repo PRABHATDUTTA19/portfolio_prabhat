@@ -11,8 +11,8 @@ const SPEEDS = {
   normal: { ms: 130, label: 'Normal' },
   fast: { ms: 85, label: 'Fast' },
 };
-const LS_BEST = 'kayzee-snake-best';
-const LS_PREF = 'kayzee-snake-pref';
+const LS_BEST = 'prabhat-snake-best';
+const LS_PREF = 'prabhat-snake-pref';
 const CH_X = 36, CH_Y = 83, HEAD_H = 40; // frame chrome around the board canvas, incl. the 40px header bar (see snake.css)
 const PAD_SZ = 146;                  // room kept for the on-screen d-pad on phones
 const MIN_CS = 8, MAX_CS = 64;
