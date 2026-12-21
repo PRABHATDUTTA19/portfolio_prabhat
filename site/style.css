@@ -102,6 +102,17 @@ body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }
 }
 .label.sel { background: #2f62c9; border: 1px dotted rgba(255,255,255,.7); text-shadow: none; }
 
+/* CRT iframe: keep chrome and dialogs at a readable medium size relative to the tube */
+html.kz-room .label { font-size: 13px; }
+html.kz-room #taskbar { height: 34px; }
+html.kz-room #start { font-size: 18px; padding: 0 18px 0 10px; }
+html.kz-room .kz-win.dialog .xpwin,
+html.kz-room .kz-win.dialog { max-width: min(480px, 86vw); }
+html.kz-room .kz-win.dialog .body { padding: 14px 14px 12px; }
+html.kz-room .kz-win.dialog .lead { font-size: 13px; }
+html.kz-room .kz-win.dialog .role { font-size: 12px; }
+html.kz-room .kz-win.dialog .bigicon canvas { width: 32px; height: auto; }
+
 /* ------------------------------------------------------------ taskbar slab */
 #taskbar {
   position: fixed; left: 0; right: 0; bottom: 0; height: 40px; z-index: 5;

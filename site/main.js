@@ -23,24 +23,27 @@ const FPS = params.has('fps');
 const EXPOSURE = 1.0;
 const FOV = 40;
 const IS_TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+const ROOM = !SHOT && params.has('room');  // running on the CRT inside the room page
 const PHONE = !SHOT && (innerWidth < 768);
 const MOBILE = !SHOT && (PHONE || IS_TOUCH);
-const GRID = !SHOT && (innerWidth < 768 || innerWidth / innerHeight < 0.8); // portrait: icons in a tap grid
+// On the CRT, keep the authored hero layout (grid icons get huge on a short tube)
+const GRID = !SHOT && !ROOM && (innerWidth < 768 || innerWidth / innerHeight < 0.8);
 document.documentElement.classList.toggle('kz-mobile', MOBILE);
 document.documentElement.classList.toggle('kz-touch', IS_TOUCH);
+document.documentElement.classList.toggle('kz-room', ROOM);
 // ?shot renders at a fixed design size (headless resizes the viewport right before capture)
 const VW = SHOT ? Number(params.get('w') || 1600) : innerWidth;
 const VH = SHOT ? Number(params.get('h') || 1000) : innerHeight;
 // pixel-mapped desktop plane: at z = 0, 1 world unit == 1 CSS px
 const D = (VH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-const ROOM = !SHOT && params.has('room');  // running on the CRT inside the room page
 const DPR_CAP = ROOM ? 1 : 1.25;           // the tube is small and soft by nature: extra pixels there are wasted work
 let DPR = SHOT ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, DPR_CAP);
 const SUN = (params.get('sun') ? new THREE.Vector3(...params.get('sun').split(',').map(Number)) : new THREE.Vector3(-0.80, 0.58, 0.17)).normalize(); // toward the sun: upper-left-front
 const T_SHOT = 4.2;
 // the hero composition is authored in a 1600 x 1000 frame; other viewports scale it
 const KX = SHOT ? 1 : VW / 1600, KY = SHOT ? 1 : VH / 1000;
-const KS = SHOT ? 1 : Math.min(1.5, Math.max(0.55, Math.min(KX, KY)));
+// CRT: medium icons (~55% of full hero size) so the tube doesn't feel packed
+const KS = SHOT ? 1 : Math.min(1.5, Math.max(0.45, Math.min(KX, KY))) * (ROOM ? 0.55 : 1);
 const LAYER_SHADOW = 1, LAYER_PICK = 2, LAYER_CURSOR = 3;
 
 // ------------------------------------------------------------------ camera

@@ -141,7 +141,6 @@ const roomMat = new THREE.ShaderMaterial({
 const scr = document.createElement('canvas'); scr.width = 1024; scr.height = 768;
 const g = scr.getContext('2d');
 const scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace;
-const desk = new Image(); desk.src = '/room/desktop.jpg';
 let power = 0, bootT = -1;
 function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 let saver = false; const sv = { x: 300, y: 200, vx: 150, vy: 110, hue: 28 };
@@ -151,6 +150,42 @@ function drawSaver(dt) {
   if (sv.y < 90 || sv.y > 768 - 40) { sv.vy *= -1; sv.y = Math.max(90, Math.min(768 - 40, sv.y)); sv.hue = (sv.hue + 67) % 360; }
   g.textAlign = 'left'; g.fillStyle = `hsl(${sv.hue} 90% 62%)`; g.font = 'bold 84px Tahoma, Verdana, sans-serif'; g.fillText('Prabhat', sv.x, sv.y);
   g.font = 'bold 44px Tahoma, Verdana, sans-serif'; g.fillStyle = '#fff'; g.fillText('xp', sv.x + 300, sv.y - 44);
+}
+// Procedural Prabhat desktop for the tube (never show the old Kayzee bake during zoom / boot)
+function drawPrabhatDesktop() {
+  const sky = g.createLinearGradient(0, 0, 0, 520);
+  sky.addColorStop(0, '#5aa0e8'); sky.addColorStop(0.55, '#87b8ef'); sky.addColorStop(1, '#c5dff5');
+  g.fillStyle = sky; g.fillRect(0, 0, 1024, 768);
+  g.fillStyle = '#3f9a2e'; g.beginPath(); g.moveTo(0, 520); g.quadraticCurveTo(420, 430, 1024, 500); g.lineTo(1024, 768); g.lineTo(0, 768); g.fill();
+  g.fillStyle = '#58b03a'; g.beginPath(); g.moveTo(0, 580); g.quadraticCurveTo(500, 500, 1024, 560); g.lineTo(1024, 768); g.lineTo(0, 768); g.fill();
+  const icons = [['My Music', 90, 120], ['My Resume', 620, 90], ['Games', 820, 110], ['My Projects', 80, 360], ['Contact Me', 860, 300], ['About Me', 840, 520], ['Recycle Bin', 70, 620]];
+  g.font = '12px Tahoma, Verdana, sans-serif'; g.textAlign = 'center';
+  for (const [label, x, y] of icons) {
+    g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(x - 28, y - 28, 56, 56);
+    g.fillStyle = '#fff'; g.fillText(label, x, y + 44);
+  }
+  // taskbar
+  const bar = g.createLinearGradient(0, 728, 0, 768);
+  bar.addColorStop(0, '#3f8af0'); bar.addColorStop(1, '#1b4fbf');
+  g.fillStyle = bar; g.fillRect(0, 728, 1024, 40);
+  g.fillStyle = '#3ca03c'; roundRect(0, 730, 92, 36, 14); g.fill();
+  g.fillStyle = '#fff'; g.font = 'italic bold 18px Tahoma, Verdana, sans-serif'; g.textAlign = 'left'; g.fillText('start', 28, 754);
+  // welcome dialog
+  const wx = 272, wy = 180, ww = 480, wh = 260;
+  g.fillStyle = '#0b51d9'; roundRect(wx, wy, ww, wh, 8); g.fill();
+  g.fillStyle = '#ece9d8'; g.fillRect(wx + 4, wy + 30, ww - 8, wh - 34);
+  g.fillStyle = '#fff'; g.font = 'bold 13px Tahoma, Verdana, sans-serif'; g.fillText('Welcome to Prabhat XP', wx + 12, wy + 20);
+  g.fillStyle = '#000'; g.font = '13px Tahoma, Verdana, sans-serif';
+  g.fillText("Hi, I'm Prabhat — software development, AI automation", wx + 70, wy + 70);
+  g.fillText('and data engineering. Want to see my résumé?', wx + 70, wy + 90);
+  g.font = 'bold 12px Tahoma, Verdana, sans-serif';
+  g.fillText('Prabhat Dutta ("Prabhat")', wx + 70, wy + 130);
+  g.font = '11px Tahoma, Verdana, sans-serif';
+  g.fillText('Software Developer · AI & Automation · Data Engineering', wx + 70, wy + 148);
+  g.fillStyle = '#ddd'; roundRect(wx + ww - 168, wy + wh - 48, 70, 26, 3); g.fill();
+  g.fillStyle = '#245edc'; roundRect(wx + ww - 90, wy + wh - 48, 70, 26, 3); g.fill();
+  g.fillStyle = '#000'; g.font = '11px Tahoma, Verdana, sans-serif'; g.fillText('Open résumé', wx + ww - 162, wy + wh - 31);
+  g.fillStyle = '#fff'; g.fillText('Projects', wx + ww - 74, wy + wh - 31);
 }
 function drawScreen(dt = 0.016) {
   g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 768);
@@ -167,8 +202,10 @@ function drawScreen(dt = 0.016) {
       const gr = g.createLinearGradient(0, 504, 0, 522); gr.addColorStop(0, '#9fb6ff'); gr.addColorStop(0.5, '#2a52e8'); gr.addColorStop(1, '#5b7dff');
       g.fillStyle = gr; g.fillRect(x, 504, 16, 18);
     }
-  } else if (desk.complete && desk.naturalWidth) {
-    g.globalAlpha = Math.min(1, (bootT - 3.4) / 0.6); g.drawImage(desk, 0, 0, 1024, 768); g.globalAlpha = 1;
+  } else {
+    g.globalAlpha = Math.min(1, (bootT - 3.4) / 0.6);
+    drawPrabhatDesktop();
+    g.globalAlpha = 1;
   }
 }
 const crtMat = new THREE.ShaderMaterial({
@@ -312,8 +349,10 @@ const filmMat = new THREE.ShaderMaterial({
 const film = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), filmMat); film.frustumCulled = false; film.renderOrder = -10; film.visible = false; scene.add(film);
 const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });   // the room still hides what is behind it
 const films = {};
+// Pre-rendered push films still show the original Kayzee desktop bake — keep them off unless ?film=1
+const NOFILM = !params.has('film');
 function loadFilm() {
-  if (films.in || params.has('nofilm')) return;
+  if (films.in || NOFILM || params.has('nofilm')) return;
   for (const dir of ['in', 'out']) {
     const v = document.createElement('video');
     v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.crossOrigin = 'anonymous';
@@ -442,7 +481,7 @@ const radio = createRadio({ say: (m) => toast(m) });
 const ACT = {
   computer: { tip: COARSE ? 'Tap to power on' : 'Power on the computer', run: () => enter(false) },
   boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { if (!radio.toggle()) toast('Radio off.'); hover = null; } },
-  lanyard: { tip: 'Students’ Union: see my résumé', run: () => enter(false, { id: 'resume' }) },
+  lanyard: { tip: 'Prabhat · see my résumé', run: () => enter(false, { id: 'resume' }) },
   note0: { tip: 'Get in touch', run: () => enter(false, { id: 'contact' }) },
   note1: { tip: 'call mum', run: () => toast('Done. She says hi.') },
   camera: { tip: 'See my projects', run: () => enter(false, { id: 'projects' }) },
@@ -617,27 +656,25 @@ function placeCrt() {
   Object.assign(crt.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
   fitIframe(w, h);
 }
-// Desktop is authored at 1600×1000. Stretching it to the CRT's aspect makes icons look tall/squashed.
-// Always run a hero-aspect desktop and letterbox it inside the glass.
-const VIRTUAL_W = Number(params.get('vw') || 1024);
-const HERO_ASPECT = 1600 / 1000;
+// Phones: run a virtual desktop and scale it onto the tube. Keep a moderate virtual size so icons stay medium.
+const VIRTUAL_W = Number(params.get('vw') || 1280);
 function fitIframe(w, h) {
   if (!iframe) return;
-  const small = w < 620;
-  const vw = small ? VIRTUAL_W : Math.max(640, Math.round(w));
-  const vh = Math.max(1, Math.round(vw / HERO_ASPECT));
-  const k = Math.min(w / vw, h / vh);
-  const ox = (w - vw * k) / 2;
-  const oy = (h - vh * k) / 2;
-  Object.assign(iframe.style, {
-    position: 'absolute',
-    left: '0',
-    top: '0',
-    width: vw + 'px',
-    height: vh + 'px',
-    transform: `translate(${ox}px, ${oy}px) scale(${k})`,
-    transformOrigin: '0 0',
-  });
+  if (w < 720) {
+    const vw = VIRTUAL_W;
+    const vh = Math.max(1, Math.round(vw * (h / Math.max(w, 1))));
+    const k = w / vw;
+    Object.assign(iframe.style, {
+      position: 'absolute', left: '0', top: '0',
+      width: vw + 'px', height: vh + 'px',
+      transform: `scale(${k})`, transformOrigin: '0 0',
+    });
+  } else {
+    Object.assign(iframe.style, {
+      position: 'absolute', left: '0', top: '0',
+      width: '100%', height: '100%', transform: 'none',
+    });
+  }
 }
 // the site starts on the desktop (the room already played the boot), so what the tube showed from the chair is what you land on
 function siteUrl(target) {
@@ -688,7 +725,7 @@ function enter(fast, target) {
   camera.up.copy(UP); setFov(p.fov); camera.position.copy(p.pos); camera.lookAt(p.look); camera.updateMatrixWorld(); placeCrt();
   camera.up.copy(su); setFov(sf); camera.position.copy(sp); camera.quaternion.copy(sq); camera.updateMatrixWorld();
   ensureIframe(target);
-  const f = ZF ? null : startFilm('in', fast ? 2.4 : 1);
+  const f = (ZF || NOFILM) ? null : startFilm('in', fast ? 2.4 : 1);
   zoom = { t0: performance.now(), dur: fast ? 800 : 2000, from: f ? camPos0.clone() : camera.position.clone(), fromLook: lookTarget.clone(), to: p.pos, toLook: p.look, upFrom: camUp.clone(), upTo: UP, fovFrom: roomFov(), fovTo: p.fov, dir: 'in', film: f };
   everZoomed = true; hit('update');
   kick();
@@ -696,7 +733,7 @@ function enter(fast, target) {
 function leave() {
   if (zoom || !zoomed) return;
   zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0; radio.duck(1);
-  const f = ZF ? null : startFilm('out', 1.3);
+  const f = (ZF || NOFILM) ? null : startFilm('out', 1.3);
   zoom = { t0: performance.now(), dur: 1500, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
   kick();
 }
