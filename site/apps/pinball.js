@@ -818,7 +818,7 @@ export default {
         dmd.center('PAUSED', 3, 2); dmd.center(focused ? 'PRESS P OR CLICK' : 'CLICK TO RESUME', 22, 1, 2); key = 'p' + focused;
       } else if (g.state === 'attract') {
         const page = Math.floor(wall / 2.6) % 3;
-        if (page === 0) { dmd.center('PRESS RUN', 2, 2); dmd.center('A PR CAMPAIGN PINBALL', 23, 1, 2); }
+        if (page === 0) { dmd.center('PRESS RUN', 2, 2); dmd.center('A PRABHAT XP TABLE', 23, 1, 2); }
         else if (page === 1) { dmd.center('SPACE TO PLAY', 3, 2); dmd.center('OR TAP THE TABLE', 23, 1, 2); }
         else { dmd.center('HIGH SCORE', 3, 1, 2); dmd.center(fmt(g.hi), 13, 2); }
         key = 'a' + page + g.hi;
@@ -953,7 +953,7 @@ export default {
         <tr><td>Right flipper</td><td><kbd>/</kbd> <kbd>Right Shift</kbd> <kbd>→</kbd></td></tr><tr><td>Plunger</td><td>hold <kbd>Space</kbd> or <kbd>↓</kbd>, release</td></tr>
         <tr><td>Pause</td><td><kbd>P</kbd></td></tr><tr><td>New game</td><td><kbd>F2</kbd></td></tr><tr><td>Touch</td><td>tap left / right half; swipe down to plunge</td></tr></table>
         <p>Drop all five <b>P-R-E-S-S</b> targets to raise the multiplier. Loop the left orbit for coverage; light it from an inlane for a super orbit.</p>`);
-      else if (a === 'about') dialog('About Pinball', `<p><b>Pinball: Press Run</b>, a PR-campaign table for Prabhat XP.</p><p>Original table, art and physics. A fan homage to classic desktop pinball; not affiliated with any operating-system vendor.</p>`);
+      else if (a === 'about') dialog('About Pinball', `<p><b>Pinball: Press Run</b> for Prabhat XP.</p><p>Original table, art and physics. A fan homage to classic desktop pinball; not affiliated with any operating-system vendor.</p>`);
     }
     function dialog(title, html) {
       setPaused(true);

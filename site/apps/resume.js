@@ -48,8 +48,8 @@ export function buildPages(host, settings, opts = {}) {
   block(head('Profile'), h('p', { class: 'rs-summary', text: resume.summary }),
     h('div', { class: 'rs-stats' }, (resume.stats || []).map((s) => h('div', { class: 'rs-stat' }, h('strong', { text: s.n }), h('span', { text: s.l })))));
   section('Experience', resume.experience);
-  section('Brands I co-founded', resume.ventures);
-  section('Campaigns and freelance work', resume.projects);
+  section('Ventures', resume.ventures);
+  section('Selected projects', resume.projects);
   if (resume.earlier && resume.earlier.length) block(h('p', { class: 'rs-earlier' }, h('b', { text: 'Earlier roles: ' }), resume.earlier.join('  ·  ')));
   section('Education', resume.education);
   block(head('Skills'), h('dl', { class: 'rs-skills' }, resume.skills.flatMap((g) => [h('dt', { text: g.label }), h('dd', { text: g.items.join(' · ') })])));

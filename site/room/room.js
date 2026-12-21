@@ -617,22 +617,27 @@ function placeCrt() {
   Object.assign(crt.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
   fitIframe(w, h);
 }
-// small glass (phones): run the site at a real desktop size and scale the picture down onto the tube, like a real CRT
+// Desktop is authored at 1600×1000. Stretching it to the CRT's aspect makes icons look tall/squashed.
+// Always run a hero-aspect desktop and letterbox it inside the glass.
 const VIRTUAL_W = Number(params.get('vw') || 1024);
+const HERO_ASPECT = 1600 / 1000;
 function fitIframe(w, h) {
   if (!iframe) return;
-  if (w < 620) {
-    // Match the CRT aspect exactly so the XP UI fills the glass edge-to-edge
-    const vw = VIRTUAL_W;
-    const vh = Math.max(1, Math.round(vw * (h / Math.max(w, 1))));
-    const k = w / vw;
-    Object.assign(iframe.style, {
-      width: vw + 'px',
-      height: vh + 'px',
-      transform: `scale(${k})`,
-      transformOrigin: '0 0',
-    });
-  } else Object.assign(iframe.style, { width: '100%', height: '100%', transform: 'none' });
+  const small = w < 620;
+  const vw = small ? VIRTUAL_W : Math.max(640, Math.round(w));
+  const vh = Math.max(1, Math.round(vw / HERO_ASPECT));
+  const k = Math.min(w / vw, h / vh);
+  const ox = (w - vw * k) / 2;
+  const oy = (h - vh * k) / 2;
+  Object.assign(iframe.style, {
+    position: 'absolute',
+    left: '0',
+    top: '0',
+    width: vw + 'px',
+    height: vh + 'px',
+    transform: `translate(${ox}px, ${oy}px) scale(${k})`,
+    transformOrigin: '0 0',
+  });
 }
 // the site starts on the desktop (the room already played the boot), so what the tube showed from the chair is what you land on
 function siteUrl(target) {

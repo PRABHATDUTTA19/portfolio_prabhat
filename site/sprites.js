@@ -281,8 +281,8 @@ export function buildMonitor() {
     K: OUT, B: BZ, b: BZs, d: BZd, G: { c: '#3fe06a', z0: 0, z1: 4 },
     k: { c: '#1b2436', z0: 0, z1: 2 },
     S: { c: '#2457c9', z0: 0, z1: 2 }, g: { c: '#7fb0ff', z0: 0, z1: 2 },
-    H: { c: '#2a1a12', z0: 0, z1: 2 }, F: { c: '#f1c39b', z0: 0, z1: 2 }, o: { c: '#1a1a1a', z0: 0, z1: 2 },
-    m: { c: '#b5473a', z0: 0, z1: 2 }, T: { c: '#ffffff', z0: 0, z1: 2 },
+    H: { c: '#0f0c0a', z0: 0, z1: 2 }, F: { c: '#d4a07a', z0: 0, z1: 2 }, o: { c: '#111111', z0: 0, z1: 2 },
+    m: { c: '#7a3228', z0: 0, z1: 2 }, T: { c: '#1e3a6e', z0: 0, z1: 2 },
   };
   // monitor sits on top of the desktop unit: front sprite y from 6..21
   v.sprite(front, pal, { ox: 1, oy: 6, z0: 0, z1: 3 });
@@ -621,6 +621,7 @@ export function buildPinball() {
 
 // voxel portrait for the login / Start menu tile (original, not a likeness)
 export function buildAvatar() {
+  // Generic voxel portrait for Prabhat XP (not a likeness of anyone)
   const rows = [
     'ssssssssssssssss',
     'ssssshhhhhhsssss',
@@ -635,11 +636,11 @@ export function buildAvatar() {
     'ssssFbFmmmFbFsss',
     'sssssbbbbbbbssss',
     'sssscccFFFcccsss',
-    'ssccccccWcccccss',
-    'scccccccWccccccs',
-    'ccccccccWccccccc',
+    'ssccccccBcccccss',
+    'scccccccBccccccs',
+    'ccccccccBccccccc',
   ];
-  return flat(rows, { s: '#8ec3f5', h: '#1d1410', F: '#c98d62', e: '#3a2618', k: '#1a1a1a', n: '#a8714a', m: '#8a3b2e', b: '#3b2a20', c: '#f4f4f0', W: '#c9ccd2' });
+  return flat(rows, { s: '#7eb6ef', h: '#0f0c0a', F: '#d4a07a', e: '#2a1c12', k: '#111', n: '#b07a52', m: '#7a3228', b: '#2e2218', c: '#1e3a6e', B: '#c9ccd2', W: '#c9ccd2' });
 }
 
 // boot / login logo: a window frame opening onto the hill (four panes: sky, cloud, hill, grass)

@@ -4,12 +4,12 @@ import { h, setupRoot, menubar, statusbar, msgbox, downloadBlob } from './projec
 const WELCOME = (name = 'Prabhat Dutta', nick = 'Prabhat') => `Welcome to ${nick} XP
 ${'='.repeat(`Welcome to ${nick} XP`.length)}
 
-Hi, I'm ${name} ("${nick}"), a PR, content and brand storytelling graduate based in Bengaluru, India.
+Hi, I'm ${name} ("${nick}"), a Software Developer focused on AI automation, intelligent agents and data engineering, based in Bengaluru, India.
 
 If you're here to hire, double-click any of these on the desktop:
 
   My Resume     my full CV, ready to print or save
-  My Projects   campaign, event and brand work
+  My Projects   AI agents, automation and data engineering work
   Contact Me    send me a message, I'll reply by email
 
 Tip: the Start menu has games. Mines is good for a coffee break.
