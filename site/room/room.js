@@ -718,7 +718,7 @@ function enter(fast, target) {
   if (zoomed) { ensureIframe(target); return; }
   closeLane(); closeArt(); setHover(null);
   if (bootT < 0) { bootT = 0; power = 0.001; }
-  hint.classList.remove('on'); lampTarget = 1; radio.duck(0.35);
+  hint.classList.remove('on'); tip.classList.remove('on'); tip.textContent = ''; lampTarget = 1; radio.duck(0.35);
   const p = parkPose();
   // size the glass area first (as it will be once parked), so the site inside loads at its real desktop size
   const sp = camera.position.clone(), sq = camera.quaternion.clone(), su = camera.up.clone(), sf = camera.fov;

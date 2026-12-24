@@ -971,6 +971,8 @@ function loop(now) {
   }
   if (ptr.moved || camMoving) setHover(ptr.has && !ptr.overUI && !ptr.touch ? pickIcon(ptr.x, ptr.y) : null);
   ptr.moved = false;
+  // Desktop icons that sit under an open window (esp. Welcome) must not peek through the dialog face
+  occludeIconsBehindWindows();
   // Where the hill is not seen, or need not move at full speed, it is not drawn:
   //  - a full-size window covers it (someone is watching a video or reading): nothing to draw at all
   //  - on the CRT in the room, on a machine that is struggling, or while a video plays in a window: half rate once the
@@ -980,6 +982,36 @@ function loop(now) {
   const eco = (ROOM || slowLevel > 0 || mediaOn) && !camMoving && !todFrom && now - ptr.t > 2000;
   halfTick = !halfTick;
   render(covered || (eco && halfTick));
+}
+const _iconWorld = new THREE.Vector3();
+function occludeIconsBehindWindows() {
+  const wins = wm.list().filter((w) => w.shown && !w.closing);
+  if (!wins.length) {
+    for (const o of iconObjs) {
+      if (!o._occluded) continue;
+      o._occluded = false;
+      o.g.visible = true;
+      o.el.style.visibility = '';
+    }
+    return;
+  }
+  const rects = wins.map((w) => w.el.getBoundingClientRect());
+  let dirty = false;
+  for (const o of iconObjs) {
+    o.g.getWorldPosition(_iconWorld);
+    const sp = worldToScreen(_iconWorld);
+    const pad = Math.max(56, (o.ic.px || 120) * 0.65);
+    let hit = false;
+    for (const r of rects) {
+      if (sp.x > r.left - pad && sp.x < r.right + pad && sp.y > r.top - pad && sp.y < r.bottom + pad + 28) { hit = true; break; }
+    }
+    if (hit === !!o._occluded) continue;
+    o._occluded = hit;
+    o.g.visible = !hit;
+    o.el.style.visibility = hit ? 'hidden' : '';
+    dirty = true;
+  }
+  if (dirty) { markShadow(); markCss(); }
 }
 let halfTick = false, mediaCheck = 0, mediaOn = false;
 
