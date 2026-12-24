@@ -82,7 +82,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap; // r187: PCFSoft was folded into PCF + radius
 renderer.shadowMap.autoUpdate = false;        // re-rendered only when a caster moves (see markShadow)
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = EXPOSURE;
+renderer.toneMappingExposure = ROOM ? 0.78 : EXPOSURE;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.info.autoReset = false; // counted per frame across all composer passes (?fps)
 
@@ -152,6 +152,10 @@ const voxGeoFine = new RoundedBoxGeometry(1, 1, 1, 2, 0.045);
 const boxGeo = new THREE.BoxGeometry(1, 1, 1);
 const proxyMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
 function plastic(opts = {}) {
+  // CRT iframe: skip clearcoat so voxels keep their colour (physical + ACES blew them out to white squares)
+  if (ROOM) {
+    return new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.48, metalness: 0.02, envMapIntensity: 0.28, ...opts });
+  }
   return new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.40, metalness: 0, clearcoat: 0.45, clearcoatRoughness: 0.32, ...opts });
 }
 function voxelMesh(vox, size, material, geo = voxGeo) {
@@ -983,23 +987,24 @@ function loop(now) {
   halfTick = !halfTick;
   render(covered || (eco && halfTick));
 }
+const _iconWorld = new THREE.Vector3();
 function occludeIconsBehindWindows() {
-  // Never hide the voxel meshes — that left empty gray squares. Only tuck CSS labels
-  // under open dialogs so they cannot composite through the Welcome window.
   const wins = wm.list().filter((w) => w.shown && !w.closing);
   const rects = wins.map((w) => w.el.getBoundingClientRect());
   for (const o of iconObjs) {
-    if (!o.g.visible) o.g.visible = true;
     let hit = false;
     if (rects.length) {
+      o.g.getWorldPosition(_iconWorld);
+      const sp = worldToScreen(_iconWorld);
       const lr = o.el.getBoundingClientRect();
       const cx = lr.left + lr.width / 2, cy = lr.top + lr.height / 2;
       for (const r of rects) {
-        if (cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom) { hit = true; break; }
+        const inWin = (x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        if (inWin(sp.x, sp.y) || inWin(cx, cy)) { hit = true; break; }
       }
     }
-    const vis = hit ? 'hidden' : '';
-    if (o.el.style.visibility !== vis) o.el.style.visibility = vis;
+    if (o.g.visible === hit) o.g.visible = !hit;
+    o.el.style.visibility = hit ? 'hidden' : '';
   }
 }
 let halfTick = false, mediaCheck = 0, mediaOn = false;
