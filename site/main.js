@@ -152,9 +152,9 @@ const voxGeoFine = new RoundedBoxGeometry(1, 1, 1, 2, 0.045);
 const boxGeo = new THREE.BoxGeometry(1, 1, 1);
 const proxyMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
 function plastic(opts = {}) {
-  // CRT iframe: skip clearcoat so voxels keep their colour (physical + ACES blew them out to white squares)
+  // CRT iframe: unlit + skip ACES so voxels keep authored colour (physical/clearcoat blew them out to white squares)
   if (ROOM) {
-    return new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.48, metalness: 0.02, envMapIntensity: 0.28, ...opts });
+    return new THREE.MeshBasicMaterial({ color: opts.color ?? 0xffffff, toneMapped: false });
   }
   return new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.40, metalness: 0, clearcoat: 0.45, clearcoatRoughness: 0.32, ...opts });
 }
@@ -263,6 +263,7 @@ ICONS.forEach((ic, i) => {
   const size = ic.px * (ic.L / D) / b.w;
   const vm = voxelMesh(vox, size, plastic());
   vm.mesh.castShadow = false; vm.mesh.receiveShadow = true;
+  if (ROOM) vm.mesh.visible = false; // CRT: 2D sprite carries colour; voxels were washing out to white squares
   const g = new THREE.Group();
   g.add(vm.mesh, shadowTwin(vm.mesh));
   const pick = new THREE.Mesh(boxGeo, proxyMat);
@@ -302,7 +303,18 @@ ICONS.forEach((ic, i) => {
   if (ic.ground) lo.position.copy(screenToWorld(ic.at[0] + ic.px * 0.5 + 58 * KS, maxY - ic.px * 0.32, ic.L));
   else lo.position.copy(screenToWorld(sx, maxY + 7 + 11 * Math.pow(D / ic.L, 0.12), ic.L - vm.d * 0.5));
   labelScene.add(lo);
-  const o = { g, lo, el, ic, vm, app, i, hover: 0, hoverT: 0, lift: 16 * ic.L / D * KS, sel: !!ic.sel };
+  // On the tube, also pin a crisp 2D sprite at the icon so it cannot wash out to a white square
+  let so = null, spriteEl = null;
+  if (ROOM) {
+    spriteEl = document.createElement('div');
+    spriteEl.className = 'desk-sprite';
+    spriteEl.appendChild(iconImg(ic.key, Math.max(40, Math.round(ic.px)), { shadow: true, bevel: true }));
+    so = new CSS3DObject(spriteEl);
+    so.scale.setScalar(ic.L / D);
+    so.position.copy(p);
+    labelScene.add(so);
+  }
+  const o = { g, lo, el, so, spriteEl, ic, vm, app, i, hover: 0, hoverT: 0, lift: 16 * ic.L / D * KS, sel: !!ic.sel };
   pick.userData.icon = o;
   pickBoxes.push(pick);
   iconObjs.push(o);
@@ -494,6 +506,7 @@ function update(t) {
     const u = o.g.userData;
     o.g.position.y = u.base.y + Math.sin(t * 1.1 + u.phase) * u.bob + o.hover * o.lift;
     o.g.rotation.y = o.ic.rot[1] + Math.sin(t * 0.5 + u.phase) * 0.06;
+    if (o.so) o.so.position.copy(o.g.position);
   }
 }
 function renderFx() {
@@ -657,9 +670,9 @@ function arrangeIcons() {
   iconObjs.forEach((o, i) => hops.push({ o, t0: now + i * 90, dur: 520, h: 34 * o.ic.L / D * KS, spin: (i % 2 ? -1 : 1) * 0.5 }));
 }
 function refreshDesktop() {
-  iconObjs.forEach((o) => { o.g.visible = false; o.el.style.visibility = 'hidden'; });
+  iconObjs.forEach((o) => { o.g.visible = false; o.el.style.visibility = 'hidden'; if (o.so) o.so.visible = false; });
   markShadow(); markCss();
-  setTimeout(() => { iconObjs.forEach((o) => { o.g.visible = true; o.el.style.visibility = ''; }); markShadow(); markCss(); }, 160);
+  setTimeout(() => { iconObjs.forEach((o) => { o.g.visible = true; o.el.style.visibility = ''; if (o.so) o.so.visible = true; }); markShadow(); markCss(); }, 160);
 }
 stage.arrangeIcons = arrangeIcons;
 stage.refreshDesktop = refreshDesktop;
@@ -1005,6 +1018,8 @@ function occludeIconsBehindWindows() {
     }
     if (o.g.visible === hit) o.g.visible = !hit;
     o.el.style.visibility = hit ? 'hidden' : '';
+    if (o.so) o.so.visible = !hit;
+    if (o.spriteEl) o.spriteEl.style.visibility = hit ? 'hidden' : '';
   }
 }
 let halfTick = false, mediaCheck = 0, mediaOn = false;

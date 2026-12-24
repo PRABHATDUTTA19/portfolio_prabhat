@@ -110,6 +110,13 @@ html.kz-room #grain { display: none; }
 
 /* CRT iframe: keep chrome and dialogs at a readable medium size relative to the tube */
 html.kz-room .label { font-size: 13px; }
+html.kz-room .desk-sprite { pointer-events: none; line-height: 0; }
+html.kz-room .desk-sprite img {
+  display: block;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
 html.kz-room #taskbar { height: 34px; }
 html.kz-room #start { font-size: 18px; padding: 0 18px 0 10px; }
 html.kz-room .kz-win.dialog .body { padding: 14px 14px 12px; }
