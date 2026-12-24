@@ -280,8 +280,13 @@ export default {
           h('p', { class: 'br-card-meta', text: [p.category, p.year, t === 'page' ? 'GitHub' : (t === 'video' ? 'Video' : 'Picture')].filter(Boolean).join(' · ') }),
           p.description ? h('p', { class: 'br-card-desc', text: p.description }) : null,
           h('p', { class: 'br-card-gh' },
-            h('a', { class: 'br-link', href, target: '_blank', rel: 'noopener noreferrer', text: ghShort,
-              onClick: (ev) => { ev.preventDefault(); ev.stopPropagation(); try { window.open(href, '_blank', 'noopener,noreferrer'); } catch (_) {} }))));
+            h('a', {
+              class: 'br-link', href, target: '_blank', rel: 'noopener noreferrer', text: ghShort,
+              onClick: (ev) => {
+                ev.preventDefault(); ev.stopPropagation();
+                try { window.open(href, '_blank', 'noopener,noreferrer'); } catch (_) {}
+              },
+            }))));
         grid.append(card);
       }
       page.append(h('h2', { class: 'br-sec', text: 'Featured projects' }), grid,
