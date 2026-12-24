@@ -36,14 +36,14 @@ const VW = SHOT ? Number(params.get('w') || 1600) : innerWidth;
 const VH = SHOT ? Number(params.get('h') || 1000) : innerHeight;
 // pixel-mapped desktop plane: at z = 0, 1 world unit == 1 CSS px
 const D = (VH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-const DPR_CAP = ROOM ? 1 : 1.25;           // the tube is small and soft by nature: extra pixels there are wasted work
+const DPR_CAP = ROOM ? 1.25 : 1.25;
 let DPR = SHOT ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, DPR_CAP);
 const SUN = (params.get('sun') ? new THREE.Vector3(...params.get('sun').split(',').map(Number)) : new THREE.Vector3(-0.80, 0.58, 0.17)).normalize(); // toward the sun: upper-left-front
 const T_SHOT = 4.2;
 // the hero composition is authored in a 1600 x 1000 frame; other viewports scale it
 const KX = SHOT ? 1 : VW / 1600, KY = SHOT ? 1 : VH / 1000;
-// CRT: medium icons (~55% of full hero size) so the tube doesn't feel packed
-const KS = SHOT ? 1 : Math.min(1.5, Math.max(0.45, Math.min(KX, KY))) * (ROOM ? 0.55 : 1);
+// CRT: keep medium-large voxels (too small reads as gray squares on the tube)
+const KS = SHOT ? 1 : Math.min(1.5, Math.max(0.55, Math.min(KX, KY))) * (ROOM ? 0.82 : 1);
 const LAYER_SHADOW = 1, LAYER_PICK = 2, LAYER_CURSOR = 3;
 
 // ------------------------------------------------------------------ camera
@@ -381,7 +381,7 @@ const composer = new EffectComposer(renderer, rt);
 composer.setPixelRatio(DPR);
 composer.setSize(VW, VH);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(VW, VH), 0.10, 0.05, 2.8); // the pass already works from half resolution
+const bloom = new UnrealBloomPass(new THREE.Vector2(VW, VH), ROOM ? 0 : 0.10, 0.05, 2.8);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const GRAIN = 0.042;
@@ -983,35 +983,24 @@ function loop(now) {
   halfTick = !halfTick;
   render(covered || (eco && halfTick));
 }
-const _iconWorld = new THREE.Vector3();
 function occludeIconsBehindWindows() {
+  // Never hide the voxel meshes — that left empty gray squares. Only tuck CSS labels
+  // under open dialogs so they cannot composite through the Welcome window.
   const wins = wm.list().filter((w) => w.shown && !w.closing);
-  if (!wins.length) {
-    for (const o of iconObjs) {
-      if (!o._occluded) continue;
-      o._occluded = false;
-      o.g.visible = true;
-      o.el.style.visibility = '';
-    }
-    return;
-  }
   const rects = wins.map((w) => w.el.getBoundingClientRect());
-  let dirty = false;
   for (const o of iconObjs) {
-    o.g.getWorldPosition(_iconWorld);
-    const sp = worldToScreen(_iconWorld);
-    const pad = Math.max(56, (o.ic.px || 120) * 0.65);
+    if (!o.g.visible) o.g.visible = true;
     let hit = false;
-    for (const r of rects) {
-      if (sp.x > r.left - pad && sp.x < r.right + pad && sp.y > r.top - pad && sp.y < r.bottom + pad + 28) { hit = true; break; }
+    if (rects.length) {
+      const lr = o.el.getBoundingClientRect();
+      const cx = lr.left + lr.width / 2, cy = lr.top + lr.height / 2;
+      for (const r of rects) {
+        if (cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom) { hit = true; break; }
+      }
     }
-    if (hit === !!o._occluded) continue;
-    o._occluded = hit;
-    o.g.visible = !hit;
-    o.el.style.visibility = hit ? 'hidden' : '';
-    dirty = true;
+    const vis = hit ? 'hidden' : '';
+    if (o.el.style.visibility !== vis) o.el.style.visibility = vis;
   }
-  if (dirty) { markShadow(); markCss(); }
 }
 let halfTick = false, mediaCheck = 0, mediaOn = false;
 

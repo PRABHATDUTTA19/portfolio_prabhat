@@ -656,25 +656,22 @@ function placeCrt() {
   Object.assign(crt.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
   fitIframe(w, h);
 }
-// Phones: run a virtual desktop and scale it onto the tube. Keep a moderate virtual size so icons stay medium.
-const VIRTUAL_W = Number(params.get('vw') || 1280);
+// Run the desktop at the authored 1600×1000 hero size and letterbox it on the tube so voxels stay sharp.
+const VIRTUAL_W = Number(params.get('vw') || 1600);
+const VIRTUAL_H = Number(params.get('vh') || 1000);
 function fitIframe(w, h) {
   if (!iframe) return;
-  if (w < 720) {
-    const vw = VIRTUAL_W;
-    const vh = Math.max(1, Math.round(vw * (h / Math.max(w, 1))));
-    const k = w / vw;
-    Object.assign(iframe.style, {
-      position: 'absolute', left: '0', top: '0',
-      width: vw + 'px', height: vh + 'px',
-      transform: `scale(${k})`, transformOrigin: '0 0',
-    });
-  } else {
-    Object.assign(iframe.style, {
-      position: 'absolute', left: '0', top: '0',
-      width: '100%', height: '100%', transform: 'none',
-    });
-  }
+  const vw = VIRTUAL_W, vh = VIRTUAL_H;
+  const k = Math.min(w / vw, h / vh);
+  const ox = (w - vw * k) / 2;
+  const oy = (h - vh * k) / 2;
+  Object.assign(iframe.style, {
+    position: 'absolute', left: '0', top: '0',
+    width: vw + 'px', height: vh + 'px',
+    transform: `translate(${ox}px, ${oy}px) scale(${k})`,
+    transformOrigin: '0 0',
+    background: '#000',
+  });
 }
 // the site starts on the desktop (the room already played the boot), so what the tube showed from the chair is what you land on
 function siteUrl(target) {
