@@ -3,6 +3,7 @@
 import {
   h, setupRoot, menubar, toolbar, statusbar, addressbar, msgbox, popupMenu, iconSVG,
   embedSrc, fakeUrl, visibleProjects, detectType, openProject, thumbEl,
+  projectUrl, canEmbed, GITHUB_FALLBACK,
 } from './projects.kit.js';
 
 const HOME_URL = 'http://www.prabhat.xp/';
@@ -183,17 +184,22 @@ export default {
       if (e.kind === 'project') {
         const p = projectOf(e);
         if (!p) { view.append(errorPage(urlOf(e))); setZone(false); setStatus('Done'); updateButtons(); return; }
-        setZone(true);
-        const src = embedSrc(p.url);
-        frame = h('iframe', {
-          class: 'xp-iframe br-frame', title: p.title, src,
-          allow: 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write',
-          allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin', loading: 'eager',
-        });
-        frame._loaded = false;
-        frame.addEventListener('load', () => { if (frame) frame._loaded = true; finishLoading(); });
-        view.append(frame, loaderEl(p));
-        startLoading(urlOf(e));
+        const href = projectUrl(p);
+        if (!canEmbed(href)) {
+          setZone(false);
+          flashLoad(() => view.append(projectPage(p, href)));
+        } else {
+          setZone(true);
+          frame = h('iframe', {
+            class: 'xp-iframe br-frame', title: p.title, src: embedSrc(href),
+            allow: 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write',
+            allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin', loading: 'eager',
+          });
+          frame._loaded = false;
+          frame.addEventListener('load', () => { if (frame) frame._loaded = true; finishLoading(); });
+          view.append(frame, loaderEl(p));
+          startLoading(urlOf(e));
+        }
       } else if (e.kind === 'error') {
         setZone(false);
         flashLoad(() => view.append(errorPage(e.address)));
@@ -223,6 +229,32 @@ export default {
       a.addEventListener('focus', () => setStatus(statusText));
       return a;
     }
+    function projectPage(p, href) {
+      const page = h('div', { class: 'br-page br-project' });
+      const openExt = () => { try { window.open(href, '_blank', 'noopener,noreferrer'); } catch (_) {} };
+      const ghLabel = /github\.com/i.test(href)
+        ? (href.replace(/^https?:\/\/(www\.)?github\.com\//i, '') || 'PRABHATDUTTA19')
+        : href;
+      page.append(
+        h('header', { class: 'br-proj-head' },
+          h('div', { class: 'br-proj-thumb' }, thumbEl(p, 160, 120)),
+          h('div', { class: 'br-proj-meta' },
+            h('p', { class: 'br-proj-cat', text: [p.category, p.year].filter(Boolean).join(' · ') }),
+            h('h1', { text: p.title }),
+            p.description ? h('p', { class: 'br-proj-desc', text: p.description }) : null,
+            h('div', { class: 'br-proj-actions' },
+              h('button', { class: 'xp-btn default', type: 'button', text: 'Open on GitHub', onClick: openExt }),
+              h('button', { class: 'xp-btn', type: 'button', text: 'All projects', onClick: () => nav({ kind: 'home' }) })),
+            h('p', { class: 'br-proj-link' },
+              h('span', { text: 'Repository: ' }),
+              h('a', { class: 'br-link', href, target: '_blank', rel: 'noopener noreferrer', text: ghLabel })))));
+      page.append(
+        h('p', { class: 'br-proj-note', text: 'GitHub cannot be shown inside this window, so Prabhat Explorer opens the repository in a new browser tab.' }),
+        h('p', { class: 'br-quick' },
+          link('Projects home', () => nav({ kind: 'home' }), HOME_URL), ' · ',
+          link('My GitHub profile', () => { try { window.open(GITHUB_FALLBACK, '_blank', 'noopener,noreferrer'); } catch (_) {} }, GITHUB_FALLBACK)));
+      return page;
+    }
     function homePage() {
       const list = projects;
       const page = h('div', { class: 'br-page br-home' });
@@ -235,16 +267,21 @@ export default {
       else if (!list.length) grid.append(h('p', { class: 'br-muted', text: 'No projects are published yet. Check back soon.' }));
       for (const p of list) {
         const t = detectType(p);
+        const href = projectUrl(p);
         const card = h('article', { class: 'br-card' });
         const open = () => openFromHere(p);
         const th = h('button', { class: 'br-card-thumb', type: 'button', 'aria-label': `Open ${p.title}` }, thumbEl(p, 132, 99));
         th.addEventListener('click', open);
         th.addEventListener('mouseenter', () => setStatus(fakeUrl(p.id)));
         th.addEventListener('mouseleave', () => setStatus('Done'));
+        const ghShort = /github\.com/i.test(href) ? href.replace(/^https?:\/\/(www\.)?github\.com\//i, '') : 'GitHub';
         card.append(th, h('div', { class: 'br-card-body' },
           h('h2', {}, link(p.title, open, fakeUrl(p.id))),
-          h('p', { class: 'br-card-meta', text: [p.category, p.year, t === 'page' ? null : (t === 'video' ? 'Video' : 'Picture')].filter(Boolean).join(' · ') }),
-          p.description ? h('p', { class: 'br-card-desc', text: p.description }) : null));
+          h('p', { class: 'br-card-meta', text: [p.category, p.year, t === 'page' ? 'GitHub' : (t === 'video' ? 'Video' : 'Picture')].filter(Boolean).join(' · ') }),
+          p.description ? h('p', { class: 'br-card-desc', text: p.description }) : null,
+          h('p', { class: 'br-card-gh' },
+            h('a', { class: 'br-link', href, target: '_blank', rel: 'noopener noreferrer', text: ghShort,
+              onClick: (ev) => { ev.preventDefault(); ev.stopPropagation(); try { window.open(href, '_blank', 'noopener,noreferrer'); } catch (_) {} }))));
         grid.append(card);
       }
       page.append(h('h2', { class: 'br-sec', text: 'Featured projects' }), grid,
@@ -252,7 +289,8 @@ export default {
         h('p', { class: 'br-quick' },
           link('My Resume', () => ctx.openApp('resume'), 'Open My Resume'), ' · ',
           link('About Me', () => ctx.openApp('about'), 'Open About Me'), ' · ',
-          link('Contact Me', () => ctx.openApp('contact'), 'Open Mail')),
+          link('Contact Me', () => ctx.openApp('contact'), 'Open Mail'), ' · ',
+          link('GitHub', () => { try { window.open(GITHUB_FALLBACK, '_blank', 'noopener,noreferrer'); } catch (_) {} }, GITHUB_FALLBACK)),
         h('footer', { class: 'br-foot', text: 'www.prabhat.xp · Best viewed with Prabhat Explorer at any resolution' }));
       return page;
     }

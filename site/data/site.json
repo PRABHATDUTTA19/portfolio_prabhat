@@ -99,6 +99,39 @@
       "type": "page",
       "cover": "/data/covers/cyber.png",
       "visible": true
+    },
+    {
+      "id": "powerbi-ai",
+      "title": "Power BI AI",
+      "category": "Personal",
+      "year": "2025",
+      "description": "Power BI work exploring AI-assisted analytics and dashboarding patterns.",
+      "url": "https://github.com/PRABHATDUTTA19/PowerBiai",
+      "type": "page",
+      "cover": "/data/covers/reseach.png",
+      "visible": true
+    },
+    {
+      "id": "youtube-trends",
+      "title": "YouTube Trends",
+      "category": "Personal",
+      "year": "2025",
+      "description": "Analysis project around YouTube trend data and reporting.",
+      "url": "https://github.com/PRABHATDUTTA19/YouTube_Trends",
+      "type": "page",
+      "cover": "/data/covers/phone.png",
+      "visible": true
+    },
+    {
+      "id": "medical-appointment",
+      "title": "Medical Appointment Analysis",
+      "category": "Personal",
+      "year": "2025",
+      "description": "Data analysis project on medical appointment records.",
+      "url": "https://github.com/PRABHATDUTTA19/Medical_Appointment",
+      "type": "page",
+      "cover": "/data/covers/medical.png",
+      "visible": true
     }
   ]
 }

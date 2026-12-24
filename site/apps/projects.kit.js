@@ -366,6 +366,8 @@ export function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
+export const GITHUB_FALLBACK = 'https://github.com/PRABHATDUTTA19';
+
 /** Accept a plain URL or a pasted <iframe ... src="..."> snippet; return the URL. */
 export function embedSrc(raw) {
   const s = String(raw || '').trim();
@@ -374,6 +376,21 @@ export function embedSrc(raw) {
   u = u.replace(/&amp;/g, '&');
   if (u.startsWith('//')) u = 'https:' + u;
   return u;
+}
+
+/** Real link for a project: its url, or Prabhat's GitHub profile when missing. */
+export function projectUrl(p) {
+  const u = embedSrc(p && p.url);
+  if (/^https?:\/\//i.test(u)) return u;
+  return GITHUB_FALLBACK;
+}
+
+/** Sites that refuse iframes (GitHub, Drive, …) — show an in-app card with an Open link instead. */
+export function canEmbed(raw) {
+  const u = embedSrc(raw).toLowerCase();
+  if (!/^https?:\/\//.test(u)) return false;
+  if (/github\.com|gitlab\.com|bitbucket\.org|linkedin\.com|drive\.google|docs\.google|notion\.so|figma\.com/.test(u)) return false;
+  return true;
 }
 
 export function detectType(p) {
