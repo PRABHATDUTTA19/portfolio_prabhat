@@ -43,7 +43,7 @@ const T_SHOT = 4.2;
 // the hero composition is authored in a 1600 x 1000 frame; other viewports scale it
 const KX = SHOT ? 1 : VW / 1600, KY = SHOT ? 1 : VH / 1000;
 // CRT: keep medium-large voxels (too small reads as gray squares on the tube)
-const KS = SHOT ? 1 : Math.min(1.5, Math.max(0.55, Math.min(KX, KY))) * (ROOM ? 0.82 : 1);
+const KS = SHOT ? 1 : Math.min(1.35, Math.max(0.55, Math.min(KX, KY)));
 const LAYER_SHADOW = 1, LAYER_PICK = 2, LAYER_CURSOR = 3;
 
 // ------------------------------------------------------------------ camera

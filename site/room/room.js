@@ -656,19 +656,17 @@ function placeCrt() {
   Object.assign(crt.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
   fitIframe(w, h);
 }
-// Run the desktop at the authored 1600×1000 hero size and letterbox it on the tube so voxels stay sharp.
-const VIRTUAL_W = Number(params.get('vw') || 1600);
-const VIRTUAL_H = Number(params.get('vh') || 1000);
+// Fill the CRT glass. Virtual desktop uses the tube's own aspect so icons are not stretched or letterboxed.
+const VIRTUAL_W = Number(params.get('vw') || 1280);
 function fitIframe(w, h) {
   if (!iframe) return;
-  const vw = VIRTUAL_W, vh = VIRTUAL_H;
-  const k = Math.min(w / vw, h / vh);
-  const ox = (w - vw * k) / 2;
-  const oy = (h - vh * k) / 2;
+  const vw = w < 900 ? VIRTUAL_W : Math.max(640, Math.round(w));
+  const vh = Math.max(1, Math.round(vw * (h / Math.max(w, 1))));
+  const k = w / vw;
   Object.assign(iframe.style, {
     position: 'absolute', left: '0', top: '0',
     width: vw + 'px', height: vh + 'px',
-    transform: `translate(${ox}px, ${oy}px) scale(${k})`,
+    transform: `scale(${k})`,
     transformOrigin: '0 0',
     background: '#000',
   });
